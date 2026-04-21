@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* High-Contrast "Paper" Light Theme */
+    --background: #fcfcf9;
+    /* Warm off-white */
+    --foreground: #121212;
+    /* Deep ink black */
+    --primary: #2563eb;
+    /* Professional Blue (Replaces Neon) */
+    --primary-dark: #1d4ed8;
+    --error: #e11d48;
+    /* Vibrant Ruby Red */
+    --surface: #ffffff;
+    /* Pure white for inputs */
+    --surface-highlight: #f1f5f9;
+    /* Soft gray for hover states */
+    --border-color: #d1d5db;
+    /* Medium gray for defined grids */
+    --text-muted: #64748b;
+    /* Slate gray for secondary info */
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Selection should be high contrast */
+  ::selection {
+    background-color: var(--primary);
+    color: white;
+  }
+}
+
+@layer components {
+
+  /* Brutalist Container - Sharper on Light Mode */
+  .brutalist-box {
+    background-color: var(--surface);
+    border: 2px solid var(--foreground);
+    /* Thicker border for light mode */
+    padding: 2rem;
+    box-shadow: 4px 4px 0px var(--border-color);
+    /* Added a subtle brutalist shadow */
+    transition: all 0.2s;
+  }
+
+  .brutalist-button {
+    background-color: var(--surface);
+    border: 2px solid var(--foreground);
+    color: var(--foreground);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.75rem 1.5rem;
+    box-shadow: 3px 3px 0px var(--foreground);
+    transition: all 0.1s;
+  }
+
+  .brutalist-button:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0px var(--foreground);
+    background-color: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .brutalist-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px var(--foreground);
+  }
+}
+
+/* Custom Scrollbar for Light Mode */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+  border-left: 1px solid var(--border-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border: 1px solid black;
+}
+
+@keyframes custom-blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: scale(1.02);
+  }
+}
+
+.animate-priority-blink {
+  animation: custom-blink 1.5s infinite;
+}

@@ -1,0 +1,50 @@
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: typing-platform-db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+    ports:
+      - "27017:27017"
+    # --- PERSISTENCE FOR PROD ---
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - typing-network
+
+  backend:
+    build:
+      context: ./typingApp-backend
+    container_name: typing-backend
+    ports:
+      - "8000:8000"
+    env_file: ./typingApp-backend/.env
+    # --- HOT RELOADING FOR DEV ---
+    volumes:
+      - ./typingApp-backend:/app
+      - /app/.venv # This prevents local Windows .venv from overwriting container venv
+    depends_on:
+      - mongodb
+    networks:
+      - typing-network
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: typing-frontend
+    ports:
+      - "3000:3000"
+    # VOLUMES REMOVED TO PREVENT "SH: NEXT: NOT FOUND"
+    depends_on:
+      - backend
+    networks:
+      - typing-network
+
+networks:
+  typing-network:
+    driver: bridge
+
+# --- DEFINE NAMED VOLUMES ---
+volumes:
+  mongodb_data:

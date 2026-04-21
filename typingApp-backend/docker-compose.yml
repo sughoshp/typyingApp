@@ -1,0 +1,32 @@
+# services:
+#   mongodb:
+#     image: mongo:latest
+#     container_name: typing-platform-db
+#     restart: unless-stopped
+#     ports:
+#       - "27017:27017"
+#     environment:
+#       # These must match your .env file
+#       MONGO_INITDB_ROOT_USERNAME: admin
+#       MONGO_INITDB_ROOT_PASSWORD: password123
+#     volumes:
+#       # This ensures your data stays even if you delete the container
+#       - mongodb_data:/data/db
+
+#   mongo-express:
+#     image: mongo-express
+#     container_name: typing-platform-ui
+#     restart: unless-stopped
+#     ports:
+#       - "8081:8081"
+#     environment:
+#       ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+#       ME_CONFIG_MONGODB_ADMINPASSWORD: password123
+#       ME_CONFIG_MONGODB_URL: mongodb://admin:password123@mongodb:27017/
+#     depends_on:
+#       - mongodb
+
+# volumes:
+#   mongodb_data:
+
+
